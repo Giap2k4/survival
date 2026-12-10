@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable]
-public class HeroCollection : ScriptableObject
+public class HeroCollection : GameConfigAsset
 {
     public HeroModel[] dataGroups;
 

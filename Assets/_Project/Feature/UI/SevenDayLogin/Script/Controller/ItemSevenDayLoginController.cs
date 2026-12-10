@@ -46,8 +46,11 @@ public class ItemSevenDayLoginController : MonoBehaviour
         btnCollect.onClick.AddListener(ClaimReward);
     }
 
+    private int rewardDay;
+
     public void SetData(SevenDayLoginModel model)
     {
+        rewardDay = model.day;
         res = model.resource;
         txtDay.text = "Ngày " + model.day.ToString();
         txtQuantityRes.text = model.resource.resQuantity.ToString();
@@ -99,10 +102,8 @@ public class ItemSevenDayLoginController : MonoBehaviour
 
     public void ClaimReward()
     {
-        ResourceManager.ResourcesCollect(res);
-        var day = SevenDayLoginManager.GetSevenDayProgress();
-        SevenDayLoginManager.SetDayProgress(day + 1);
-        Claimed();
+        if (SevenDayLoginManager.TryClaimReward(rewardDay, res))
+            Claimed();
     }
 
     protected void CheckSevenDay (int day)

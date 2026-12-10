@@ -14,12 +14,12 @@ public class GrowthFundController : FeatureBaseController
     protected override void LoadData()
     {
         base.LoadData();
-        var data = DataManager.GrowthFund.GetAll();
+        var data = GameConfig.GrowthFund.GetAll();
 
         foreach (var obj in data.Reverse())
         {
             GameObject prefab = Instantiate(item, parent);
-            prefab.GetComponent<ItemGrowthFundController>().SetData(obj);
+            prefab.GetComponent<ItemGrowthFundController>().SetData(obj); 
         }
     }
 }

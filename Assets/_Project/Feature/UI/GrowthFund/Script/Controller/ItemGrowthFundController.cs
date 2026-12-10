@@ -76,8 +76,7 @@ public class ItemGrowthFundController : MonoBehaviour
 
     protected void ClaimReward()
     {
-        ResourceManager.ResourcesCollect(res);
-        GrowthFundManager.Claimed(level);
-        CollectReward();
+        if (GrowthFundManager.TryClaimReward(level, res))
+            CollectReward();
     }
 }

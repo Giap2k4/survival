@@ -61,7 +61,7 @@ public class SkillInfoController : FeatureBaseController
     {
         quantityLevel = (int)number;
         startQuantityLevel = quantityLevel;
-        var data = DataManager.SkillInfo.GetSharedSkill();
+        var data = GameConfig.SkillInfo.GetSharedSkill();
 
         HandleLevelUp();
     }

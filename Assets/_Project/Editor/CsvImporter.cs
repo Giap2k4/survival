@@ -37,6 +37,7 @@ public static class CsvImporter
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
+        DataGameConfigImporter.Rebuild();
         Debug.Log("<color=lime>✔ CSV Import Completed!</color>");
     }
 
@@ -72,8 +73,9 @@ public static class CsvImporter
         string resourcePath = FindResourceFolder(typeName);
         if (resourcePath == null)
         {
-            Debug.LogWarning($"⚠ Bỏ qua {fileName}. Không tìm thấy folder: {typeName}/Resources trong {FEATURE_FOLDER}");
-            return;
+            resourcePath = $"Assets/_Project/GeneratedConfig/{typeName}";
+            Directory.CreateDirectory(resourcePath);
+            AssetDatabase.Refresh();
         }
 
         // tìm scriptableObject collection

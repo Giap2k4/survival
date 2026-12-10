@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class RewardCollection : ScriptableObject
+public class RewardCollection : GameConfigAsset
 {
     public RewardModel[] dataGroups;
 

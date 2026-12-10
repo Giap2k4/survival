@@ -23,7 +23,7 @@ public class UpgradeEquipController : FeatureBaseController
 
     public void SetData(int idEquip)
     {
-        var obj = DataManager.Equipment.GetById(idEquip);
+        var obj = GameConfig.Equipment.GetById(idEquip);
         txtName.text = obj.name;
         image.sprite = Resources.Load<Sprite>("Equipment/" + obj.id);
 

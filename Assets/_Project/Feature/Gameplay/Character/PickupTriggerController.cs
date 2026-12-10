@@ -13,7 +13,7 @@ public class PickupTriggerController : MonoBehaviour
         {
             var component = collision.gameObject.GetComponent<ItemExpBattleController>();
             var type = component.GetTypeExp();
-            var exp = DataManager.ExpBattle.GetExpBattleById(type);
+            var exp = GameConfig.ExpBattle.GetExpBattleById(type);
             LevelExpController.instance.AddExp(exp.expNumber);
 
             // cho obj exp vào pooling

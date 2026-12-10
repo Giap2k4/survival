@@ -31,8 +31,8 @@ public class SkillBaseController : MonoBehaviour
     protected virtual void Start()
     {
         string nameSkill = "Skill_" + idSkill; 
-        skillModel = Resources.Load<SkillCollection>(nameSkill).dataGroups;
-        //skillModel = Resources.Load<SkillCollection>(nameSkill).dataGroups;
+        skillModel = DataGameConfig.Current.Get<SkillCollection>(nameSkill).dataGroups;
+        //skillModel = DataGameConfig.Current.Get<SkillCollection>(nameSkill).dataGroups;
         //Debug.Log(JsonUtility.ToJson(skillModel, true));
 
         characterBaseController = BattleController.instance.GetPlayer().GetComponent<CharacterBaseController>();
@@ -612,7 +612,7 @@ public class SkillBaseController : MonoBehaviour
         if (skillModel == null)
         {
             string nameSkill = "Skill_" + idSkill;
-            skillModel = Resources.Load<SkillCollection>(nameSkill).dataGroups;
+            skillModel = DataGameConfig.Current.Get<SkillCollection>(nameSkill).dataGroups;
         }
 
         if (characterBaseController == null) characterBaseController = BattleController.instance.GetPlayer().GetComponent<CharacterBaseController>();

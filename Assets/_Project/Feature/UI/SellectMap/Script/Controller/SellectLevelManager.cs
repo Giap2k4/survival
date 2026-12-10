@@ -3,16 +3,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SellectLevelManager : DataPlayer<SellectLevelData>
+public static class SellectLevelManager
 {
-    public static int GetLevelMaxUser() => PlayerDataManager.SellectLevel.database.levelMaxUser;
-    public static int GetLevelCurrent() => PlayerDataManager.SellectLevel.database.levelCurrent;
-    public static int GetIdMap() => PlayerDataManager.SellectLevel.database.idMap;
-    public static int GetLevelTotal() => PlayerDataManager.SellectLevel.database.levelTotal;
+    public static int GetLevelMaxUser() => DataManager.Current.SellectLevel.levelMaxUser;
+    public static int GetLevelCurrent() => DataManager.Current.SellectLevel.levelCurrent;
+    public static int GetIdMap() => DataManager.Current.SellectLevel.idMap;
+    public static int GetLevelTotal() => DataManager.Current.SellectLevel.levelTotal;
     public static void SetLevelCurrent(int level)
     {
-        PlayerDataManager.SellectLevel.database.levelCurrent = level;
-        PlayerDataManager.SellectLevel.Save();
+        DataManager.TryCommit(save =>
+        {
+            save.SellectLevel.levelCurrent = level;
+            return true;
+        });
     }
 
     /// <summary>
@@ -21,27 +24,33 @@ public class SellectLevelManager : DataPlayer<SellectLevelData>
     /// <param name="level"></param>
     public static void SetLevelMaxUser(int level)
     {
-        PlayerDataManager.SellectLevel.database.levelMaxUser = level;
-        PlayerDataManager.SellectLevel.Save();
+        DataManager.TryCommit(save =>
+        {
+            save.SellectLevel.levelMaxUser = level;
+            return true;
+        });
     }
 
     public static void SetIdMap(int id)
     {
-        PlayerDataManager.SellectLevel.database.idMap = id;
-        PlayerDataManager.SellectLevel.Save();
-    }
-
-    public override void SetDataDefault()
-    {
-        PlayerDataManager.SellectLevel.database.levelMaxUser = 1;
-        PlayerDataManager.SellectLevel.database.levelCurrent = 1;
-        PlayerDataManager.SellectLevel.database.idMap = 1;
-        PlayerDataManager.SellectLevel.database.levelTotal = 20;
-        PlayerDataManager.SellectLevel.Save();
+        DataManager.TryCommit(save =>
+        {
+            save.SellectLevel.idMap = id;
+            return true;
+        });
     }
 
     public static string GetNameMap(int idMap)
     {
-        return DataManager.SellectMap.GetById(idMap).nameMap;
+        return GameConfig.SellectMap.GetById(idMap).nameMap;
     }
+}
+
+[System.Serializable]
+public class SellectLevelData
+{
+    public int idMap;
+    public int levelMaxUser;
+    public int levelCurrent;
+    public int levelTotal;
 }

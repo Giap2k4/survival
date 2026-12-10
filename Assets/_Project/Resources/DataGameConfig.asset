@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d3245d46a63498c91c1a136572ff1d0, type: 3}
+  m_Name: DataGameConfig
+  m_EditorClassIdentifier:
+  assets:
+  - {fileID: 11400000, guid: 31bb11a40f4485945aee3afde59eccfe, type: 2}
+  - {fileID: 11400000, guid: 83ef1098e5e63ad42b6439d720ad85f1, type: 2}
+  - {fileID: 11400000, guid: c3bee6de1c44478488fad8417d99c245, type: 2}
+  - {fileID: 11400000, guid: a50de2dc2fe7e6f4c8d3c8c9d0db339d, type: 2}
+  - {fileID: 11400000, guid: abe6f1cb6e4a05c488a0919da7936330, type: 2}
+  - {fileID: 11400000, guid: ba8a0c4745e33c54ea8bc8672e5ca425, type: 2}
+  - {fileID: 11400000, guid: 8c18c8823f1368240a601460dadf3db2, type: 2}
+  - {fileID: 11400000, guid: e56ed18f7f8232645be894bd3e2b765d, type: 2}
+  - {fileID: 11400000, guid: 091cd08fdeda1d248ac7e9d439edd853, type: 2}
+  - {fileID: 11400000, guid: d9ac8f33fd01fa941973a89f15396975, type: 2}
+  - {fileID: 11400000, guid: 9a13144c9a8bfff4e885c0477fcb4baa, type: 2}
+  - {fileID: 11400000, guid: cc0b2dfb5676c0e41808a4104ef5b4f3, type: 2}
+  - {fileID: 11400000, guid: 558c9ec9c4435244a9860a7ec4c94059, type: 2}
+  - {fileID: 11400000, guid: 2a936340b500cde40a0b163b6b8d1305, type: 2}
+  - {fileID: 11400000, guid: 048181fcdc7e7b242a70c18015cf1cfc, type: 2}
+  - {fileID: 11400000, guid: df311355bacacf745bdeb32f91cc5c5d, type: 2}
+  - {fileID: 11400000, guid: f0982dff81d08974db7ec7dfd2649f25, type: 2}
+  - {fileID: 11400000, guid: 53bd6b3c98bb5ae4a961bca6d7c8cc85, type: 2}
+  - {fileID: 11400000, guid: ddf30f0670d22f74fb26fd13a4ee698d, type: 2}
+  - {fileID: 11400000, guid: ebaf7f71af81e3f428a416de579f2f21, type: 2}
+  - {fileID: 11400000, guid: 39fc4642fe004f748b90503eb1b2f495, type: 2}
+  - {fileID: 11400000, guid: 4ca4c04cdd2a4dc4f9d1fd0f97953f84, type: 2}

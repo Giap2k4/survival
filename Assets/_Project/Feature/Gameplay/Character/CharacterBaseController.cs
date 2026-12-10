@@ -12,7 +12,7 @@ public class CharacterBaseController : MonoBehaviour
     {
         if (stats == null) stats = new RPGStatCollection();
 
-        var stat = DataManager.Stats.GetStatsById(idStat);
+        var stat = GameConfig.Stats.GetStatsById(idStat);
         foreach (var item in stat.statDetail)
         {
             // tính level

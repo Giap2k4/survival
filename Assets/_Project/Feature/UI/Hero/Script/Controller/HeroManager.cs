@@ -1,47 +1,45 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
 
-public class HeroManager : DataPlayer<HeroData>
+public static class HeroManager
 {
-    public static void SelectHero(int idHero)
+    public static void SelectHero(int idHero) => DataManager.TryCommit(save =>
     {
-        PlayerDataManager.Hero.database.idHeroSelected = idHero;
-        PlayerDataManager.Hero.Save();
-    }
+        save.Hero.idHeroSelected = idHero;
+        return true;
+    });
 
-    public static int SelectedHero() => PlayerDataManager.Hero.database.idHeroSelected;
+    public static int SelectedHero() => DataManager.Current.Hero.idHeroSelected;
 
-    public static void AddHero(int idHero)
+    public static void AddHero(int idHero) => DataManager.TryCommit(save =>
     {
-        if (!PlayerDataManager.Hero.database.idHeroOwned.ContainsKey(idHero))
+        if (save.Hero.idHeroOwned.ContainsKey(idHero))
+            return false;
+        save.Hero.idHeroOwned.Add(idHero, 1);
+        return true;
+    });
+
+    public static Dictionary<int, int> ListHeroOwned() => DataManager.Current.Hero.idHeroOwned;
+
+    internal static HeroData CreateDefault()
+    {
+        var data = new HeroData();
+        foreach (var item in GameConfig.Resource.GetAll())
         {
-            PlayerDataManager.Hero.database.idHeroOwned.Add(idHero, 1);
-            PlayerDataManager.Hero.Save();
+            if (item.package.resType != EnumBase.ResourcesType.Hero ||
+                data.idHeroOwned.ContainsKey(item.package.resId))
+                continue;
+            data.idHeroOwned.Add(item.package.resId, 1);
+            data.idHeroSelected = item.package.resId;
         }
+        return data;
     }
+}
 
-    public static Dictionary<int, int> ListHeroOwned()
-    {
-        return PlayerDataManager.Hero.database.idHeroOwned;
-    }
+[System.Serializable]
+public class HeroData
+{
+    public int idHeroSelected;
 
-    public override void SetDataDefault()
-    {
-        base.SetDataDefault();
-        foreach (var item in DataManager.Resource.GetAll())
-        {
-            if (item.package.resType != EnumBase.ResourcesType.Hero) continue;
-
-            var data = PlayerDataManager.Hero.database;
-
-            if (!data.idHeroOwned.TryGetValue(item.package.resId, out var value))
-            {
-                data.idHeroOwned.Add(item.package.resId, 1);
-                data.idHeroSelected = item.package.resId;
-            }
-        }
-        PlayerDataManager.Hero.Save();
-    }
+    // id, level
+    public Dictionary<int, int> idHeroOwned = new Dictionary<int, int>();
 }

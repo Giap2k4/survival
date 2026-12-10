@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class FormulaExpBattleCollection : ScriptableObject
+public class FormulaExpBattleCollection : GameConfigAsset
 {
     public FormulaExpBattleModel[] dataGroups;
 

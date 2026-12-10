@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class ResourceManager : DataPlayer<ResourceData>
+public static class ResourceManager
 {
     public static event Action<EnumBase.ResourcesType, int> eventChangeRes;
 
@@ -22,50 +22,75 @@ public class ResourceManager : DataPlayer<ResourceData>
 
     }
 
-    public static void ResourcesCollect(List<PackageReward> res) 
+    public static void ResourcesCollect(List<PackageReward> rewards)
     {
-        var data = PlayerDataManager.Resource.database.resources;
-        foreach (var item in res)
+        if (!DataManager.TryCommit(save =>
         {
-            var obj = data.FirstOrDefault(x => x.resType == item.resType && x.resId == item.resId);
-            if (obj == null) data.Add(obj);
+            foreach (var reward in rewards)
+                AddReward(save.Resource, reward);
+            return true;
+        }))
+            return;
 
-            obj.resQuantity += item.resQuantity;
-            eventChangeRes?.Invoke(obj.resType ,obj.resId);
-        }
-        
-        PlayerDataManager.Resource.Save();
-
-        var feature = UIManager.instance.OpenFeature(EnumBase.Feature.Resource);
-        feature.GetComponent<ResourceController>().SetData(res);
+        foreach (var reward in rewards)
+            eventChangeRes?.Invoke(reward.resType, reward.resId);
+        UIManager.instance.OpenFeature(EnumBase.Feature.Resource)
+            .GetComponent<ResourceController>().SetData(rewards);
     }
 
-    public static void ResourcesCollect(PackageReward res)
+    public static void ResourcesCollect(PackageReward reward)
     {
-        var data = PlayerDataManager.Resource.database.resources;
-        var obj = data.FirstOrDefault(x => x.resType == res.resType && x.resId == res.resId);
-        if (obj == null) data.Add(obj);
-        obj.resQuantity += res.resQuantity;
-        eventChangeRes?.Invoke(obj.resType ,obj.resId);
-
-        PlayerDataManager.Resource.Save();
-
-        var feature = UIManager.instance.OpenFeature(EnumBase.Feature.Resource);
-        feature.GetComponent<ResourceController>().SetData(res);
-    }
-
-    public override void SetDataDefault()
-    {
-        base.SetDataDefault();
-        foreach (var item in DataManager.Resource.GetAll())
+        if (DataManager.TryCommit(save =>
         {
-            PlayerDataManager.Resource.database.resources.Add(item.package);
-        }
-        PlayerDataManager.Resource.Save();
+            AddReward(save.Resource, reward);
+            return true;
+        }))
+            ShowReward(reward);
     }
+
+    internal static void ShowReward(PackageReward reward)
+    {
+        eventChangeRes?.Invoke(reward.resType, reward.resId);
+        UIManager.instance.OpenFeature(EnumBase.Feature.Resource)
+            .GetComponent<ResourceController>().SetData(reward);
+    }
+
+    internal static void AddReward(ResourceData wallet, PackageReward reward)
+    {
+        var balance = wallet.resources.FirstOrDefault(item =>
+            item.resType == reward.resType && item.resId == reward.resId);
+        if (balance == null)
+        {
+            wallet.resources.Add(CopyReward(reward));
+            return;
+        }
+
+        balance.resQuantity = checked(balance.resQuantity + reward.resQuantity);
+    }
+
+    internal static ResourceData CreateDefault()
+    {
+        var data = new ResourceData();
+        foreach (var item in GameConfig.Resource.GetAll())
+            data.resources.Add(CopyReward(item.package));
+        return data;
+    }
+
+    private static PackageReward CopyReward(PackageReward reward) => new PackageReward
+    {
+        resType = reward.resType,
+        resId = reward.resId,
+        resQuantity = reward.resQuantity
+    };
 
     public static int GetQuantityRes(EnumBase.ResourcesType type, int id)
     {
-        return PlayerDataManager.Resource.database.resources.First(x => x.resType == type && x.resId == id).resQuantity;
+        return DataManager.Current.Resource.resources.First(x => x.resType == type && x.resId == id).resQuantity;
     }
+}
+
+[System.Serializable]
+public class ResourceData
+{
+    public List<PackageReward> resources = new List<PackageReward>();
 }

@@ -27,13 +27,13 @@ public class ScreenMainController : FeatureBaseController
 
     protected void SetDataItem()
     {
-        var enery = PlayerDataManager.Resource.database.resources.FirstOrDefault(x => x.resType == EnumBase.ResourcesType.Money && x.resId == 3).resQuantity;
+        var enery = ResourceManager.GetQuantityRes(EnumBase.ResourcesType.Money, 3);
         txtEnery.text = enery.ToString() + "/150";
 
-        var diamond = PlayerDataManager.Resource.database.resources.FirstOrDefault(x => x.resType == EnumBase.ResourcesType.Money && x.resId == 2).resQuantity;
+        var diamond = ResourceManager.GetQuantityRes(EnumBase.ResourcesType.Money, 2);
         txtDiamond.text = diamond.ToString();
 
-        var gold = PlayerDataManager.Resource.database.resources.FirstOrDefault(x => x.resType == EnumBase.ResourcesType.Money && x.resId == 1).resQuantity;
+        var gold = ResourceManager.GetQuantityRes(EnumBase.ResourcesType.Money, 1);
         txtGold.text = gold.ToString();
     }
 

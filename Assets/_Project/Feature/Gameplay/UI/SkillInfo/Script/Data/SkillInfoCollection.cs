@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class SkillInfoCollection : ScriptableObject
+public class SkillInfoCollection : GameConfigAsset
 {
     public SkillInfoModel[] dataGroups;
 

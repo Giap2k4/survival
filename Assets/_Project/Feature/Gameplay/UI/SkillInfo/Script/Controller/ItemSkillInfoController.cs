@@ -34,7 +34,7 @@ public class ItemSkillInfoController : MonoBehaviour
 
     public void SetData(int idSkill)
     {
-        var skill = DataManager.SkillInfo.GetSkillById(idSkill);
+        var skill = GameConfig.SkillInfo.GetSkillById(idSkill);
 
         idSkillObj = idSkill;
         image.sprite = Resources.Load<Sprite>("Skill/" + idSkill);

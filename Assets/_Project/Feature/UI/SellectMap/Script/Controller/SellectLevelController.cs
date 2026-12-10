@@ -31,7 +31,6 @@ public class SellectLevelController : MonoBehaviour
 
     protected void Start()
     {
-        //PlayerDataManager.SellectLevel.Clear();
         var levelCurrent = SellectLevelManager.GetLevelCurrent();
         var idMap = SellectLevelManager.GetIdMap();
 
@@ -46,7 +45,7 @@ public class SellectLevelController : MonoBehaviour
     {
         // xử lý đổi map
         var idMap = model.id;
-        var data = DataManager.SellectMap.GetById(idMap);
+        var data = GameConfig.SellectMap.GetById(idMap);
 
         txtNameMap.text = data.levelStart.ToString() + ". " + data.nameMap;
         imageSellectMap.sprite = Resources.Load<Sprite>("Icon/icon_map/" + model.id);
@@ -64,13 +63,13 @@ public class SellectLevelController : MonoBehaviour
         int idMap = SellectLevelManager.GetIdMap();
         idMap = Mathf.Max(1, idMap);
 
-        var map = DataManager.SellectMap.GetById(idMap);
+        var map = GameConfig.SellectMap.GetById(idMap);
 
         if (level < map.levelStart && idMap > 1)
         {
             idMap--;
             SellectLevelManager.SetIdMap(idMap);
-            map = DataManager.SellectMap.GetById(idMap);
+            map = GameConfig.SellectMap.GetById(idMap);
 
             imageSellectMap.sprite = Resources.Load<Sprite>($"Icon/icon_map/{idMap}");
         }
@@ -89,10 +88,10 @@ public class SellectLevelController : MonoBehaviour
         int idMap = SellectLevelManager.GetIdMap();
         idMap = Mathf.Max(1, idMap);
 
-        var map = DataManager.SellectMap.GetById(idMap);
+        var map = GameConfig.SellectMap.GetById(idMap);
         if (map == null) return;
 
-        var nextMap = DataManager.SellectMap.GetById(idMap + 1);
+        var nextMap = GameConfig.SellectMap.GetById(idMap + 1);
 
         if (nextMap != null && level >= nextMap.levelStart)
         {

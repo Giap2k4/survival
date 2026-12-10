@@ -34,8 +34,8 @@ public class RewardController : FeatureBaseController
     public void SetData(float timeSurvival)
     {
         var idMap = SellectLevelManager.GetLevelCurrent();
-        var reward = DataManager.Reward.GetRewardByIdMap(idMap).ToList();
-        var rewardClone = DataManager.Reward.Clone(reward);
+        var reward = GameConfig.Reward.GetRewardByIdMap(idMap).ToList();
+        var rewardClone = GameConfig.Reward.Clone(reward);
 
         var rewardCollect = rewardClone.Where(x => x.timeSurvival <= timeSurvival).Select(x => x.rewards).ToArray();
 

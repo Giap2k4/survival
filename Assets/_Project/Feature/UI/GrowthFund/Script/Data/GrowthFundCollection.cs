@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class GrowthFundCollection : ScriptableObject
+public class GrowthFundCollection : GameConfigAsset
 {
     public GrowthFundModel[] dataGroups;
 

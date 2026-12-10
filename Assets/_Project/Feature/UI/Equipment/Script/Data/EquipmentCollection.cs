@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class EquipmentCollection : ScriptableObject
+public class EquipmentCollection : GameConfigAsset
 {
     public EquipmentModel[] dataGroups;
 

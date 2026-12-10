@@ -14,7 +14,7 @@ public class SevenDayLoginController : FeatureBaseController
     protected override void LoadData()
     {
         base.LoadData();
-        var data = DataManager.SevenDayLogin.GetAll();
+        var data = GameConfig.SevenDayLogin.GetAll();
 
         foreach (var obj in data)
         {

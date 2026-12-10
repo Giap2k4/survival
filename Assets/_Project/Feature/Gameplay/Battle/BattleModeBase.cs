@@ -20,7 +20,7 @@ public abstract class BattleModeBase : MonoBehaviour
 
     protected virtual void InitHero()
     {
-        int idHero = PlayerDataManager.Hero.database.idHeroSelected;
+        int idHero = HeroManager.SelectedHero();
         var prefab = Resources.Load<GameObject>("_Prefab/Hero/Hero_" + idHero);
         GameObject obj = Instantiate(prefab);
         obj.transform.position = Vector3.zero;
@@ -28,7 +28,7 @@ public abstract class BattleModeBase : MonoBehaviour
         BattleController.instance.SetPlayer(obj);
 
 
-        var hero = DataManager.Hero.GetHeroById(idHero);
+        var hero = GameConfig.Hero.GetHeroById(idHero);
         obj.GetComponent<CharacterBaseController>().AddStatBase(hero.powerStat, hero.level);
 
         // khởi tạo skill default
@@ -39,7 +39,7 @@ public abstract class BattleModeBase : MonoBehaviour
     protected virtual void SpawnEnemy()
     {
         idMap = SellectLevelManager.GetLevelCurrent();
-        var obj = DataManager.SpawnEnemy.GetSpawnEnemyById(idMap);
+        var obj = GameConfig.SpawnEnemy.GetSpawnEnemyById(idMap);
         int i = 0;
         
         foreach (var item in obj.details)
@@ -72,7 +72,7 @@ public abstract class BattleModeBase : MonoBehaviour
             Vector3 pos = GetRandomOutsidePosition(spawnType);
 
             GameObject obj = PoolingManager.GetEnemyDisable("Enemy_" + idEnemy);
-            var enemy = DataManager.Enemy.GetEnemyById(idEnemy);
+            var enemy = GameConfig.Enemy.GetEnemyById(idEnemy);
 
             // kiểm tra trong pool trước
             if (obj != null)

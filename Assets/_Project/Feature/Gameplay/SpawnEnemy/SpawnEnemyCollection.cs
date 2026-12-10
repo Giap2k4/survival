@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable]
-public class SpawnEnemyCollection : ScriptableObject
+public class SpawnEnemyCollection : GameConfigAsset
 {
     public SpawnEnemyModel[] dataGroups;
 

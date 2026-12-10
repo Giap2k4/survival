@@ -7,6 +7,7 @@ public class AppStartup : Singleton<AppStartup>
     protected override void Awake()
     {
         base.Awake();
-        DataPlayerBase.Init();
+        if (instance == this)
+            DataManager.Initialize();
     }
 }  

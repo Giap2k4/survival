@@ -33,14 +33,14 @@ public class HeroDetailController : FeatureBaseController
         txtNameHero.text = heroModel.nameHero;
         avatarHero.sprite = Resources.Load<Sprite>("Hero/" + heroModel.id);
         avatarSkillDefault.sprite = Resources.Load<Sprite>("Skill/" + heroModel.defaultSkill);
-        descSkillDefault.text = DataManager.SkillInfo.GetSkillById(heroModel.defaultSkill).description;
+        descSkillDefault.text = GameConfig.SkillInfo.GetSkillById(heroModel.defaultSkill).description;
 
         if (HeroManager.ListHeroOwned().ContainsKey(heroModel.id))
         {
             upgrade.SetActive(true);
         } else
         {
-            if (DataManager.Hero.GetHeroById(heroModel.id).resource.resQuantity == 0) txtComingSoon.SetActive(true);
+            if (GameConfig.Hero.GetHeroById(heroModel.id).resource.resQuantity == 0) txtComingSoon.SetActive(true);
             else buy.SetActive(true);
         }
     }

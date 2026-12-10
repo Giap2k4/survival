@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class ExpBattleCollection : ScriptableObject
+public class ExpBattleCollection : GameConfigAsset
 {
     public ExpBattleModel[] dataGroups;
 

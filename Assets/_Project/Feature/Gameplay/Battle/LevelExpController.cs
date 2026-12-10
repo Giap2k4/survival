@@ -49,7 +49,7 @@ public class LevelExpController : SingletonTemporary<LevelExpController>
         levelExp = 1;
         txtLevel.text = levelExp.ToString();
         expCurrent = 0;
-        model = DataManager.FormulaExpBattle.GetByBattleMode(BattleManager.BattleMode);
+        model = GameConfig.FormulaExpBattle.GetByBattleMode(BattleManager.BattleMode);
         fillImage.fillAmount = 0f;
         btnTimeScale.onClick.AddListener(OnClick);
         btnPause.onClick.AddListener(OnClickPause);
@@ -59,7 +59,7 @@ public class LevelExpController : SingletonTemporary<LevelExpController>
     IEnumerator Cooldown()
     {
         var item = SellectLevelManager.GetLevelCurrent();
-        var valueTimeEndCsv = DataManager.SpawnEnemy.GetSpawnEnemyById(item).totalTime;
+        var valueTimeEndCsv = GameConfig.SpawnEnemy.GetSpawnEnemyById(item).totalTime;
         var timeEnd = Time.time + valueTimeEndCsv;
 
     Start:

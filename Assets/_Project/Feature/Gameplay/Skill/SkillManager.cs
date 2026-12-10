@@ -12,7 +12,7 @@ public class SkillManager : SingletonTemporary<SkillManager>
 
     protected void Start()
     {
-        foreach (var item in DataManager.SkillInfo.GetSharedSkill())
+        foreach (var item in GameConfig.SkillInfo.GetSharedSkill())
         {
             skillRandom.Add(item);
         }

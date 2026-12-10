@@ -39,7 +39,7 @@ public class HeroController : FeatureBaseController
     protected override void LoadData()
     {
         base.LoadData();
-        var allData = DataManager.Hero.GetAll();
+        var allData = GameConfig.Hero.GetAll();
 
         foreach (var item in allData)
         {
@@ -48,7 +48,7 @@ public class HeroController : FeatureBaseController
             component.InitData(item);
         }
 
-        HeroModel hero = DataManager.Hero.GetHeroById(HeroManager.SelectedHero());
+        HeroModel hero = GameConfig.Hero.GetHeroById(HeroManager.SelectedHero());
         SetUI(hero);
 
         btnOpenDetail.onClick.AddListener(OnclickOpenDetail);

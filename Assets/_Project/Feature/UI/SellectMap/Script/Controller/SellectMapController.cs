@@ -14,7 +14,7 @@ public class SellectMapController : FeatureBaseController
     protected override void LoadData()
     {
         base.LoadData();
-        var data = DataManager.SellectMap.GetAll();
+        var data = GameConfig.SellectMap.GetAll();
         var dataRev = data.Reverse();
 
         foreach (var item in dataRev)

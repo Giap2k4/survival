@@ -33,7 +33,7 @@ public class Skill1 : SkillBaseController
         if (skillModel == null)
         {
             string nameSkill = "Skill_" + idSkill;
-            skillModel = Resources.Load<SkillCollection>(nameSkill).dataGroups;
+            skillModel = DataGameConfig.Current.Get<SkillCollection>(nameSkill).dataGroups;
         }
 
         if (characterBaseController == null) characterBaseController = BattleController.instance.GetPlayer().GetComponent<CharacterBaseController>();

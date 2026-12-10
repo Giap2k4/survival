@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class SellectMapCollection : ScriptableObject
+public class SellectMapCollection : GameConfigAsset
 {
     public SellectMapModel[] dataGroups;
 
