@@ -32,6 +32,7 @@ public class PlayerController : CharacterBaseController
         hp = stats.GetOrCreateStat(EnumBase.RPGStatType.Health).valueStat;
     }
 
+    // Đây là hàm TakeDamage()
     public void HandleDamageAttack(float dmg)
     {
         hp -= dmg;

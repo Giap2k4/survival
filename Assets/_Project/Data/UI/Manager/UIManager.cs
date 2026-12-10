@@ -13,6 +13,7 @@ public class UIManager : Singleton<UIManager>
     /// Các tính năng đang mở
     /// </summary>
     public Dictionary<EnumBase.Feature, GameObject> listFeatureOpen = new Dictionary<EnumBase.Feature, GameObject>();
+    private readonly HashSet<EnumBase.Feature> closingFeatures = new HashSet<EnumBase.Feature>();
 
     /// <summary>
     /// Các feature sẽ được mở khi chuyển đến scene này
@@ -63,6 +64,7 @@ public class UIManager : Singleton<UIManager>
         }
 
         listFeatureOpen.Clear();
+        closingFeatures.Clear();
     }
 
     public EnumBase.Scenes GetCurrentScene() => currentScene;
@@ -102,6 +104,16 @@ public class UIManager : Singleton<UIManager>
     /// <param name="grp"></param>
     public GameObject OpenFeature(EnumBase.Feature feature, UIGroupName grp = UIGroupName.Modal)
     {
+        if (listFeatureOpen.TryGetValue(feature, out var existing))
+        {
+            // Keep one instance even while its close animation is playing.
+            if (existing != null)
+                return existing;
+
+            listFeatureOpen.Remove(feature);
+            closingFeatures.Remove(feature);
+        }
+
         string namePrefab = "screen_" + feature.ToString().ToLower();
         GameObject prefab = Resources.Load<GameObject>(namePrefab);
 
@@ -132,12 +144,17 @@ public class UIManager : Singleton<UIManager>
 
     public void CloseFeature(EnumBase.Feature feature)
     {
-        if (listFeatureOpen.TryGetValue(feature, out var gameObject))
+        if (listFeatureOpen.TryGetValue(feature, out var gameObject) &&
+            gameObject != null && closingFeatures.Add(feature))
         {
             gameObject.GetComponent<FeatureBaseController>().Hide(() =>
             {
-                Destroy(gameObject);
+                if (!listFeatureOpen.TryGetValue(feature, out var current) ||
+                    current != gameObject || !closingFeatures.Remove(feature))
+                    return;
+
                 listFeatureOpen.Remove(feature);
+                Destroy(gameObject);
             });
         }
     }
