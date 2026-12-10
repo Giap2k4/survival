@@ -37,7 +37,7 @@ public class ItemSkillInfoController : MonoBehaviour
         var skill = GameConfig.SkillInfo.GetSkillById(idSkill);
 
         idSkillObj = idSkill;
-        image.sprite = Resources.Load<Sprite>("Skill/" + idSkill);
+        image.sprite = SpriteCatalog.Load("Skill/" + idSkill);
         var skillOwn = SkillManager.instance.GetAllSkill().FirstOrDefault(x => x.GetIdSkill() == idSkill);
         if (skillOwn == null) txtLevel.text = "Mới";
         else txtLevel.text = "Cấp " + (skillOwn.GetLevelCurrent() + 1);

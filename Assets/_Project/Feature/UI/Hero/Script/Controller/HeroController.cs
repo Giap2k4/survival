@@ -57,7 +57,7 @@ public class HeroController : FeatureBaseController
     public void SetUI(HeroModel model)
     {
         heroModel = model;
-        avatarHero.sprite = LoadSpriteResources.LoadSprite("Hero/" + model.id);
+        avatarHero.sprite = model.avatar;
         txtNameHero.text = model.nameHero;
     }
 

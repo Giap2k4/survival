@@ -110,6 +110,19 @@ public static class CsvImporter
         rows.RemoveAt(0);
 
         object modelBuilt = BuildModel(modelField.FieldType, header, rows);
+        if (so is HeroCollection heroes && modelBuilt is HeroModel[] importedHeroes)
+        {
+            foreach (var hero in importedHeroes)
+            {
+                var previous = heroes.dataGroups?.FirstOrDefault(item => item.id == hero.id);
+                hero.avatar = previous?.avatar;
+                if (hero.avatar == null)
+                    hero.avatar = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Project/Sprite/Hero/{hero.id}.png");
+                if (hero.avatar == null)
+                    Debug.LogWarning($"Missing avatar for hero ID {hero.id}.", heroes);
+            }
+        }
+
         modelField.SetValue(so, modelBuilt);
 
         EditorUtility.SetDirty(so);

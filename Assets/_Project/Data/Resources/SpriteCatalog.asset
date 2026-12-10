@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a9fde1670a55ca199fce0998b1b2ecf, type: 3}
+  m_Name: SpriteCatalog
+  m_EditorClassIdentifier:
+  entries:
+  - key: Equipment/1
+    sprite: {fileID: 21300000, guid: 78e4d7c6134318a439355c9c973e8334, type: 3}
+  - key: Equipment/2
+    sprite: {fileID: 21300000, guid: 54e19c1450f97884d90e8214fe6d91a8, type: 3}
+  - key: Hero/1
+    sprite: {fileID: 21300000, guid: 7d3b6fa02ea6c874284f534282d1b4af, type: 3}
+  - key: Hero/10
+    sprite: {fileID: 21300000, guid: 2277b0b76d752bc4296e0121c1a28479, type: 3}
+  - key: Hero/11
+    sprite: {fileID: 21300000, guid: 077c99763547dd5478e3b6cb6438e1f0, type: 3}
+  - key: Hero/12
+    sprite: {fileID: 21300000, guid: 9e3810ecb60ac9a478ff905b919dddc1, type: 3}
+  - key: Hero/2
+    sprite: {fileID: 21300000, guid: a2ce77852843dce4fa32e4137ef91410, type: 3}
+  - key: Hero/3
+    sprite: {fileID: 21300000, guid: 31e8e7ee16f476c4dbc9f467ded24310, type: 3}
+  - key: Hero/4
+    sprite: {fileID: 21300000, guid: bf49d7f5de12b1543833b87bcb3e556c, type: 3}
+  - key: Hero/5
+    sprite: {fileID: 21300000, guid: 3ecd9578b9982654b9e8970d5656a4e6, type: 3}
+  - key: Hero/6
+    sprite: {fileID: 21300000, guid: 9059312893d940c4fa3cfed60d83ef6e, type: 3}
+  - key: Hero/7
+    sprite: {fileID: 21300000, guid: 3ed1d50259310b94db7ae5ee726a62fe, type: 3}
+  - key: Hero/8
+    sprite: {fileID: 21300000, guid: 9cbc2cc265758884bb11a8db85db16e8, type: 3}
+  - key: Hero/9
+    sprite: {fileID: 21300000, guid: b2d0733572b73d94caea6a5de3f4b162, type: 3}
+  - key: Icon/icon_map/1
+    sprite: {fileID: 21300000, guid: 462fb1526375d3c419e8244cb28d4292, type: 3}
+  - key: Icon/icon_map/2
+    sprite: {fileID: 21300000, guid: 3a4f47e9ee12407468e6e1164712b6e1, type: 3}
+  - key: Icon/icon_map/3
+    sprite: {fileID: 21300000, guid: 17c2b46faeabeb5469290eb294eada20, type: 3}
+  - key: Icon/icon_map/4
+    sprite: {fileID: 21300000, guid: 720eefe2823c5294aa6a69ae52e12883, type: 3}
+  - key: Money/1
+    sprite: {fileID: 21300000, guid: 789a4de26bb92874aad920f35128e98f, type: 3}
+  - key: Money/2
+    sprite: {fileID: 21300000, guid: 32b8f925da46e9342be9004267ff772d, type: 3}
+  - key: Money/3
+    sprite: {fileID: 21300000, guid: eba788135907fa24da6d5d3f6922dfd0, type: 3}
+  - key: Skill/1
+    sprite: {fileID: 21300000, guid: 3ef349bcbd3437f4ea19db5bdf19d92b, type: 3}
+  - key: Skill/2
+    sprite: {fileID: 21300000, guid: 166535d51384ba54bb1e429a24b461f3, type: 3}
+  - key: Skill/3
+    sprite: {fileID: 21300000, guid: e884b65d3279e894bbdbc54410ec9b7e, type: 3}
+  - key: Skill/4
+    sprite: {fileID: 21300000, guid: 8d9d0d503d05d5c4aa8ce5afcf264900, type: 3}
+  - key: Skill/5
+    sprite: {fileID: 21300000, guid: e97381b1c66d826439405d025d430952, type: 3}
+  - key: Skill/6
+    sprite: {fileID: 21300000, guid: 3978edaee8fbdbd45b9914c01c2b2bcf, type: 3}
+  - key: Skill/7
+    sprite: {fileID: 21300000, guid: 978854918973d694c9347c1f0dcbf314, type: 3}
+  - key: Skill/8
+    sprite: {fileID: 21300000, guid: 5a71a2cb27b0f3b488761dc7fc85bbdc, type: 3}
+  - key: Skill/9
+    sprite: {fileID: 21300000, guid: 60ae7bd8156eee14ba62782a49cb7e46, type: 3}

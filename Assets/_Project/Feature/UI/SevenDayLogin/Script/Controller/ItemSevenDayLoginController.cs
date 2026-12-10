@@ -58,11 +58,11 @@ public class ItemSevenDayLoginController : MonoBehaviour
         switch(model.resource.resType)
         {
             case EnumBase.ResourcesType.Hero:
-                icon.sprite = Resources.Load<Sprite>("Hero/" + model.resource.resId);
+                icon.sprite = GameConfig.Hero.GetAvatar(model.resource.resId);
                 break;
 
             case EnumBase.ResourcesType.Money:
-                icon.sprite = Resources.Load<Sprite>("Money/" + model.resource.resId);
+                icon.sprite = SpriteCatalog.Load("Money/" + model.resource.resId);
                 break;
         }
 

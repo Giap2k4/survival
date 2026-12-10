@@ -5,7 +5,7 @@ using UnityEngine;
 
 public static class DataGameConfigImporter
 {
-    private const string CatalogPath = "Assets/_Project/Resources/DataGameConfig.asset";
+    private const string CatalogPath = "Assets/_Project/Data/Resources/DataGameConfig.asset";
 
     [MenuItem("Tools/CSV/Rebuild DataGameConfig")]
     public static void Rebuild()

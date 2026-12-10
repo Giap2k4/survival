@@ -35,7 +35,7 @@ public class SellectLevelController : MonoBehaviour
         var idMap = SellectLevelManager.GetIdMap();
 
         txtNameMap.text = levelCurrent.ToString() + ". " + SellectLevelManager.GetNameMap(idMap);
-        imageSellectMap.sprite = Resources.Load<Sprite>("Icon/icon_map/" + idMap);
+        imageSellectMap.sprite = SpriteCatalog.Load("Icon/icon_map/" + idMap);
 
         btnLeft.onClick.AddListener(OnClickLeft);
         btnRight.onClick.AddListener(OnClickRight);
@@ -48,7 +48,7 @@ public class SellectLevelController : MonoBehaviour
         var data = GameConfig.SellectMap.GetById(idMap);
 
         txtNameMap.text = data.levelStart.ToString() + ". " + data.nameMap;
-        imageSellectMap.sprite = Resources.Load<Sprite>("Icon/icon_map/" + model.id);
+        imageSellectMap.sprite = SpriteCatalog.Load("Icon/icon_map/" + model.id);
 
         SellectLevelManager.SetLevelCurrent(data.levelStart);
         SellectLevelManager.SetIdMap(idMap);
@@ -71,7 +71,7 @@ public class SellectLevelController : MonoBehaviour
             SellectLevelManager.SetIdMap(idMap);
             map = GameConfig.SellectMap.GetById(idMap);
 
-            imageSellectMap.sprite = Resources.Load<Sprite>($"Icon/icon_map/{idMap}");
+            imageSellectMap.sprite = SpriteCatalog.Load($"Icon/icon_map/{idMap}");
         }
 
         txtNameMap.text = $"{level}. {map.nameMap}";
@@ -99,7 +99,7 @@ public class SellectLevelController : MonoBehaviour
             SellectLevelManager.SetIdMap(idMap);
             map = nextMap;
 
-            imageSellectMap.sprite = Resources.Load<Sprite>($"Icon/icon_map/{idMap}");
+            imageSellectMap.sprite = SpriteCatalog.Load($"Icon/icon_map/{idMap}");
         }
 
         txtNameMap.text = $"{level}. {map.nameMap}";

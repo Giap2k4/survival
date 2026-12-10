@@ -70,7 +70,7 @@ public class HeroItemController : MonoBehaviour
     public void InitData(HeroModel hero)
     {
         heroModel = hero;
-        spriteHero.sprite = LoadSpriteResources.LoadSprite("Hero/" + hero.id);
+        spriteHero.sprite = hero.avatar;
         txtNameHero.text = hero.nameHero;
 
         if (HeroManager.ListHeroOwned().TryGetValue(hero.id, out var value)) isLock.SetActive(false);
@@ -90,7 +90,7 @@ public class HeroItemController : MonoBehaviour
         }
         else
         {
-            resourceType.sprite = LoadSpriteResources.LoadSprite("Money/" + hero.resource.resId);
+            resourceType.sprite = SpriteCatalog.Load("Money/" + hero.resource.resId);
             txtPriceHero.text = hero.resource.resQuantity.ToString();
         }
     }

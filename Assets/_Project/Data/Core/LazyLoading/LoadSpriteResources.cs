@@ -18,7 +18,7 @@ public class LoadSpriteResources : MonoBehaviour
             return value;
         }
 
-        Sprite sprite = Resources.Load<Sprite>(path);
+        Sprite sprite = SpriteCatalog.Load(path);
         if (sprite != null) sprites.Add(path, sprite);
         return sprite;
     }

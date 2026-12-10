@@ -4,6 +4,7 @@ using System.Text;
 using Newtonsoft.Json;
 using UnityEngine;
 
+[DefaultExecutionOrder(-1000)]
 public sealed class DataManager : MonoBehaviour
 {
     [SerializeField] private GameSave gameSave;
@@ -28,10 +29,20 @@ public sealed class DataManager : MonoBehaviour
         if (instance != null)
             return;
 
-        var save = Load();
-        instance = new GameObject(nameof(DataManager)).AddComponent<DataManager>();
-        DontDestroyOnLoad(instance.gameObject);
-        instance.gameSave = save;
+        new GameObject(nameof(DataManager)).AddComponent<DataManager>();
+    }
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        gameSave = Load();
+        instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public static bool TryCommit(Func<GameSave, bool> update)
@@ -95,8 +106,6 @@ public sealed class DataManager : MonoBehaviour
         if (save == null || save.Hero?.idHeroOwned == null || save.Resource?.resources == null ||
             save.SellectLevel == null || save.SevenDayLogin == null || save.GrowthFund?.data == null)
             throw new InvalidDataException("Invalid GameSave data.");
-        if (save.schemaVersion != GameSave.CurrentVersion)
-            throw new NotSupportedException($"Unsupported GameSave version {save.schemaVersion}.");
         return save;
     }
 

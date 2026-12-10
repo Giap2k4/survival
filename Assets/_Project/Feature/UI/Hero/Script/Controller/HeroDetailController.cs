@@ -31,8 +31,8 @@ public class HeroDetailController : FeatureBaseController
     public void SetData(HeroModel heroModel)
     {
         txtNameHero.text = heroModel.nameHero;
-        avatarHero.sprite = Resources.Load<Sprite>("Hero/" + heroModel.id);
-        avatarSkillDefault.sprite = Resources.Load<Sprite>("Skill/" + heroModel.defaultSkill);
+        avatarHero.sprite = heroModel.avatar;
+        avatarSkillDefault.sprite = SpriteCatalog.Load("Skill/" + heroModel.defaultSkill);
         descSkillDefault.text = GameConfig.SkillInfo.GetSkillById(heroModel.defaultSkill).description;
 
         if (HeroManager.ListHeroOwned().ContainsKey(heroModel.id))

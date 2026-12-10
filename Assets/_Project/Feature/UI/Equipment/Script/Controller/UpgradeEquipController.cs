@@ -25,7 +25,7 @@ public class UpgradeEquipController : FeatureBaseController
     {
         var obj = GameConfig.Equipment.GetById(idEquip);
         txtName.text = obj.name;
-        image.sprite = Resources.Load<Sprite>("Equipment/" + obj.id);
+        image.sprite = SpriteCatalog.Load("Equipment/" + obj.id);
 
         foreach (var item in obj.details)
         {

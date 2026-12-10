@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dataGroups:
   - id: 1
+    avatar: {fileID: 21300000, guid: 7d3b6fa02ea6c874284f534282d1b4af, type: 3}
     nameHero: "Anh H\xF9ng Thi\u1EBFu Ni\xEAn"
     level: 1
     powerStat: 1
@@ -23,6 +24,7 @@ MonoBehaviour:
       resId: 1
       resQuantity: 0
   - id: 2
+    avatar: {fileID: 21300000, guid: a2ce77852843dce4fa32e4137ef91410, type: 3}
     nameHero: "Cung th\u1EE7 r\u1EEBng xanh"
     level: 1
     powerStat: 1
@@ -32,6 +34,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 200
   - id: 3
+    avatar: {fileID: 21300000, guid: 31e8e7ee16f476c4dbc9f467ded24310, type: 3}
     nameHero: "S\xE1t th\u1EE7"
     level: 1
     powerStat: 1
@@ -41,6 +44,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 4
+    avatar: {fileID: 21300000, guid: bf49d7f5de12b1543833b87bcb3e556c, type: 3}
     nameHero: Ninja
     level: 1
     powerStat: 1
@@ -50,6 +54,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 5
+    avatar: {fileID: 21300000, guid: 3ecd9578b9982654b9e8970d5656a4e6, type: 3}
     nameHero: "K\u1EF9 s\u01B0 \u0111\u1ECBa ch\u1EA5t"
     level: 1
     powerStat: 1
@@ -59,6 +64,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 6
+    avatar: {fileID: 21300000, guid: 9059312893d940c4fa3cfed60d83ef6e, type: 3}
     nameHero: "T\u01B0 t\u1EBF m\u1EB7t tr\u1EDDi"
     level: 1
     powerStat: 1
@@ -68,6 +74,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 7
+    avatar: {fileID: 21300000, guid: 3ed1d50259310b94db7ae5ee726a62fe, type: 3}
     nameHero: "H\u1EA7u v\u01B0\u01A1ng"
     level: 1
     powerStat: 1
@@ -77,6 +84,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 8
+    avatar: {fileID: 21300000, guid: 9cbc2cc265758884bb11a8db85db16e8, type: 3}
     nameHero: "Nh\xE0 h\xF3a h\u1ECDc"
     level: 1
     powerStat: 1
@@ -86,6 +94,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 9
+    avatar: {fileID: 21300000, guid: b2d0733572b73d94caea6a5de3f4b162, type: 3}
     nameHero: "Th\u1EA7n r\u1EEBng"
     level: 1
     powerStat: 1
@@ -95,6 +104,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 10
+    avatar: {fileID: 21300000, guid: 2277b0b76d752bc4296e0121c1a28479, type: 3}
     nameHero: "Th\u1EE7y linh"
     level: 1
     powerStat: 1
@@ -104,6 +114,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 11
+    avatar: {fileID: 21300000, guid: 077c99763547dd5478e3b6cb6438e1f0, type: 3}
     nameHero: "Phong h\xE0nh gi\u1EA3"
     level: 1
     powerStat: 1
@@ -113,6 +124,7 @@ MonoBehaviour:
       resId: 2
       resQuantity: 0
   - id: 12
+    avatar: {fileID: 21300000, guid: 9e3810ecb60ac9a478ff905b919dddc1, type: 3}
     nameHero: "\xC1o cho\xE0ng l\u1EEDa"
     level: 1
     powerStat: 1

@@ -41,7 +41,7 @@ public class ItemGrowthFundController : MonoBehaviour
         res = model.resource;
         txtLevel.text = model.levelReward.ToString();
         txtQuantityRes.text = model.resource.resQuantity.ToString();
-        icon.sprite = Resources.Load<Sprite>("Money/" + model.resource.resId);
+        icon.sprite = SpriteCatalog.Load("Money/" + model.resource.resId);
 
         var levelMaxUser = SellectLevelManager.GetLevelMaxUser();
 

@@ -12,5 +12,7 @@ public class HeroCollection : GameConfigAsset
         return dataGroups;
     }
 
+    public Sprite GetAvatar(int id) => dataGroups.FirstOrDefault(hero => hero.id == id)?.avatar;
+
     public HeroModel GetHeroById(int id) => dataGroups.First(x => x.id == id);
 }

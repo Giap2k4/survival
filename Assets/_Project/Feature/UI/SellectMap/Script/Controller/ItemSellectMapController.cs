@@ -25,7 +25,7 @@ public class ItemSellectMapController : MonoBehaviour
     public void SetData(SellectMapModel model)
     {
         modelObj = model;
-        image.sprite = Resources.Load<Sprite>("Icon/icon_map/" + model.id);
+        image.sprite = SpriteCatalog.Load("Icon/icon_map/" + model.id);
         txtNameMap.text = model.nameMap;
         // check xem đã mở map đó chưa
     }

@@ -12,7 +12,7 @@ public class ItemSkillOwnController : MonoBehaviour
     protected TextMeshProUGUI txtLevel;
     public void SetData(int idSkill, int levelSkill) 
     {
-        var sprite = Resources.Load<Sprite>("Skill/" + idSkill);
+        var sprite = SpriteCatalog.Load("Skill/" + idSkill);
         image.sprite = sprite;
         txtLevel.text = "Cấp " + levelSkill.ToString();
     }
